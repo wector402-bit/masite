@@ -29,6 +29,7 @@ h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.035em;line-height:1.15;margin
 .slots a:hover{border-color:var(--ac);color:var(--ac)}
 .slots a.best{background:var(--ac);border-color:var(--ac);color:#fff}
 .more{display:block;width:100%;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;margin:6px 0 18px}
+.other{display:block;text-align:center;border:1.5px dashed var(--line);border-radius:12px;padding:12px;color:var(--ink);font-weight:600;text-decoration:none;margin-top:4px}.other:hover{border-color:var(--ac);color:var(--ac)}
 .foot{color:var(--muted);font-size:13.5px;margin-top:20px}
 .foot a{color:var(--muted)}
 </style>
@@ -42,11 +43,12 @@ h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.035em;line-height:1.15;margin
   <div id="days"></div>
   <button class="more" id="more" hidden>Voir d'autres jours</button>
   <div id="later" hidden></div>
-  <p class="foot">Choisir un créneau ouvre un e-mail déjà rempli : il suffit de l'envoyer, je confirme dans l'heure. Aucun créneau ne vous va ? Écrivez à <a href="mailto:contact@astroploy.com">contact@astroploy.com</a>.</p>
+  <a class="other" href="mailto:contact@astroploy.com?subject=Appel%20de%2015%20min%20%3A%20je%20propose%20un%20horaire&body=Bonjour%20Achille%2C%0A%0AAucun%20cr%C3%A9neau%20ne%20me%20convient.%20Je%20propose%20%3A%20%0A%0ACe%20que%20la%20d%C3%A9monstration%20de%2010%20secondes%20doit%20montrer%20%3A%20%0A%0A%C3%80%20bient%C3%B4t">Ces horaires ne vous conviennent pas ? Proposez le vôtre</a>
+  <p class="foot">Un clic sur un créneau ouvre un e-mail déjà rempli : ajoutez en une ligne ce que votre démonstration doit montrer, puis envoyez. Je confirme dans l'heure.</p>
 </div>
 <script>
 (()=>{
-const HEURES=[[10,0],[11,30],[14,0],[16,30]];      // heure de Paris
+const CRENEAUX=[[[10,30],[15,0]],[[11,0],[16,0]]];   // heure de Paris : 2 créneaux par jour, demain puis après-demain
 const MAIL='contact@astroploy.com';
 // heure actuelle à Paris
 const P=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -55,13 +57,11 @@ const now={y:+parts.year,m:+parts.month-1,d:+parts.day,min:(+parts.hour%24)*60+ 
 const jour=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
 const hh=(h,m)=>h+' h'+(m?(' '+String(m).padStart(2,'0')):'');
 const params=new URLSearchParams(location.search),qui=params.get('m')||'';
-const jours=[];let k=0;
-while(jours.length<5&&k<14){
+const jours=[];let k=1;
+while(jours.length<2&&k<10){
   const dt=new Date(Date.UTC(now.y,now.m,now.d+k));const wd=dt.getUTCDay();
-  if(wd!==0&&wd!==6){
-    const libres=HEURES.filter(([h,m])=>k>0||h*60+m>=now.min+120);  // au moins 2 h d'avance
-    if(libres.length)jours.push({dt,k,libres});
-  }k++;
+  if(wd!==0&&wd!==6)jours.push({dt,k,libres:CRENEAUX[jours.length]});
+  k++;
 }
 const bloc=(j,i)=>{
   const w=jour.format(j.dt).split(' ')[0];const nom=j.k===0?"Aujourd'hui":(j.k===1?'Demain':w[0].toUpperCase()+w.slice(1));
@@ -78,7 +78,7 @@ const bloc=(j,i)=>{
   return el};
 const D=document.getElementById('days'),L=document.getElementById('later'),M=document.getElementById('more');
 jours.slice(0,2).forEach((j,i)=>D.appendChild(bloc(j,i)));
-if(jours.length>2){M.hidden=false;jours.slice(2).forEach((j,i)=>L.appendChild(bloc(j,i+2)));M.onclick=()=>{L.hidden=false;M.hidden=true}}
+
 })();
 </script>
 </body>
