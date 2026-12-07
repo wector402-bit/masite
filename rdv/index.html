@@ -22,7 +22,7 @@ h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.035em;line-height:1.15;margin
 .day{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
 .day.first{border-color:var(--ac);box-shadow:0 14px 40px -24px rgba(47,107,255,.7)}
 .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.dh b{font-size:16px;text-transform:capitalize}
+.dh b{font-size:16px}
 .tag{font-size:12px;font-weight:600;color:var(--ac);background:var(--ac-soft);border-radius:99px;padding:3px 10px}
 .slots{display:flex;flex-wrap:wrap;gap:10px}
 .slots a{flex:1 1 120px;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;border:1.5px solid var(--line);border-radius:12px;padding:11px 0;transition:.15s}
@@ -64,7 +64,7 @@ while(jours.length<5&&k<14){
   }k++;
 }
 const bloc=(j,i)=>{
-  const nom=j.k===0?"Aujourd'hui":(j.k===1?'Demain':jour.format(j.dt).split(' ')[0]);
+  const w=jour.format(j.dt).split(' ')[0];const nom=j.k===0?"Aujourd'hui":(j.k===1?'Demain':w[0].toUpperCase()+w.slice(1));
   const date=jour.format(j.dt);
   const el=document.createElement('div');el.className='day'+(i===0?' first':'');
   el.innerHTML='<div class="dh"><b>'+nom+(j.k<2?' · '+date.replace(/^\S+ /,''):' '+date.replace(/^\S+ /,''))+'</b>'+(i===0?'<span class="tag">Le plus proche</span>':'')+'</div><div class="slots"></div>';
