@@ -72,7 +72,7 @@ const bloc=(j,i)=>{
   j.libres.forEach(([h,m],n)=>{
     const a=document.createElement('a');a.textContent=hh(h,m);if(i===0&&n===0)a.className='best';
     const sujet='Appel de 15 min : '+date+' à '+hh(h,m)+' (heure de Paris)'+(qui?' – '+qui:'');
-    const corps='Bonjour Achille,\n\nJe prends le créneau du '+date+' à '+hh(h,m)+' (heure de Paris).\n\nNuméro où me joindre (ou visio) : \n\nÀ bientôt';
+    const corps='Bonjour Achille,\n\nJe prends le créneau du '+date+' à '+hh(h,m)+' (heure de Paris).\n\nCe que la démonstration de 10 secondes doit montrer : \n\nNuméro où me joindre (ou visio) : \n\nÀ bientôt';
     a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
     s.appendChild(a)});
   return el};
