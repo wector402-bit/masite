@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Artisans Tricolores · aperçu de la démonstration · Astroploy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a93;--red:#c8102e;--ink:#13233a;--gold:#E0A800;--muted:#6b7688;--line:#e6e9f0;--ac:#2F6BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:40px 22px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}
+.top img{height:26px}.top span{font-size:13px;color:var(--muted)}
+h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.035em;line-height:1.1;margin-bottom:12px}
+.lead{color:var(--muted);font-size:17px;max-width:640px;margin-bottom:30px}
+/* écran 16:9 */
+.stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(31,58,147,.45);font-family:Figtree,sans-serif}
+.sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:show 10s infinite}
+.s1{animation-delay:0s}.s2{animation-delay:2.5s}.s3{animation-delay:5s}.s4{animation-delay:7.5s}
+@keyframes show{0%{opacity:0;transform:scale(1.04)}3%{opacity:1;transform:scale(1)}23%{opacity:1;transform:scale(1.015)}26%,100%{opacity:0;transform:scale(1.03)}}
+.flag{position:absolute;left:0;right:0;bottom:0;height:6px;display:flex}.flag i{flex:1}.flag i:nth-child(1){background:var(--navy)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--red)}
+.bri{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+/* scène 1 : le projet */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -22px rgba(19,35,58,.45)}
+.s1 .card{width:56%;padding:4% 4.5%}
+.s1 h3{font-size:clamp(14px,2.4vw,24px);margin-bottom:4%}
+.field{border:1.5px solid var(--navy);border-radius:10px;padding:3% 4%;font-size:clamp(10px,1.5vw,15px);color:var(--ink);white-space:nowrap;overflow:hidden;width:0;animation:type 10s steps(32) infinite}
+@keyframes type{0%{width:0}2%{width:0}14%,100%{width:100%}}
+.photos{display:flex;gap:3%;margin-top:4%}.photos b{flex:1;aspect-ratio:4/3;border-radius:8px;background:linear-gradient(135deg,#E3D9C8,#CDBFA6);opacity:0;animation:pop 10s infinite}
+.photos b:nth-child(2){animation-delay:.25s;background:linear-gradient(135deg,#AFC0B9,#AABBC8)}.photos b:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%,12%{opacity:0;transform:translateY(8px)}16%,100%{opacity:1;transform:none}}
+/* scène 2 : les devis */
+.s2 .list{width:60%;display:flex;flex-direction:column;gap:5%}
+.quote{display:flex;align-items:center;justify-content:space-between;padding:3.2% 4%;font-size:clamp(10px,1.6vw,16px);opacity:0;animation:slide 10s infinite}
+.quote:nth-child(2){animation-delay:.3s}.quote:nth-child(3){animation-delay:.6s}
+@keyframes slide{0%,26%{opacity:0;transform:translateX(30px)}31%,100%{opacity:1;transform:none}}
+.quote b{font-size:1.15em}.quote small{color:var(--muted)}
+/* scène 3 : vérifié */
+.s3 .card{width:52%;padding:4.5%;text-align:left}
+.s3 h3{font-size:clamp(14px,2.3vw,23px)}.s3 .who{color:var(--muted);font-size:clamp(10px,1.4vw,14px);margin-bottom:5%}
+.chk{display:flex;align-items:center;gap:3%;font-size:clamp(10px,1.5vw,15px);margin-top:3%;opacity:0;animation:tick 10s infinite}
+.chk:nth-of-type(2){animation-delay:.35s}.chk:nth-of-type(3){animation-delay:.7s}
+.chk em{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8em}
+@keyframes tick{0%,51%{opacity:0;transform:scale(.9)}55%,100%{opacity:1;transform:none}}
+.badge{position:absolute;right:23%;top:22%;background:var(--gold);color:#13233a;font-weight:700;border-radius:99px;padding:.5% 2%;font-size:clamp(10px,1.5vw,15px);opacity:0;animation:stamp 10s infinite}
+@keyframes stamp{0%,62%{opacity:0;transform:scale(1.6) rotate(-8deg)}66%,100%{opacity:1;transform:rotate(-6deg)}}
+/* scène 4 : fin */
+.s4{flex-direction:column;gap:3%}
+.s4 .logo{font-size:clamp(22px,4.6vw,46px);color:var(--navy)}.s4 .logo span{color:var(--red)}
+.s4 p{font-size:clamp(12px,2vw,20px);color:var(--ink)}
+.s4 .btn{background:var(--red);color:#fff;border-radius:12px;padding:1.4% 3.4%;font-weight:700;font-size:clamp(10px,1.6vw,16px)}
+.bar{position:absolute;left:0;bottom:6px;height:3px;background:var(--ink);opacity:.25;animation:prog 10s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+/* déroulé */
+h2{font-size:22px;letter-spacing:-.02em;margin:46px 0 16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .t{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.04em;margin-bottom:6px}
+.step b{display:block;font-size:15.5px;margin-bottom:6px}.step p{font-size:14px;color:var(--muted)}
+.note{margin-top:26px;background:#F5F7FC;border-radius:16px;padding:18px 20px;font-size:15px;color:#3a4558}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none;background:var(--ac);color:#fff;box-shadow:0 8px 24px -8px rgba(47,107,255,.7)}
+.pill.g{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+@media (max-width:720px){.steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.sc,.field,.photos b,.quote,.chk,.badge,.bar{animation-duration:0s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/img/logo-black.png" alt="Astroploy"><span>Aperçu privé, préparé pour Artisans Tricolores</span></div>
+  <h1>Votre vidéo de 10 secondes, en aperçu</h1>
+  <p class="lead">Une maquette de la démonstration que nous préparons pour artisans-tricolores.fr : les trois étapes de votre page « Comment ça se passe », avec vos couleurs. Rien n'est figé, vous choisissez ce qu'elle montre en premier.</p>
+
+  <div class="stage" role="img" aria-label="Maquette animée de la vidéo de 10 secondes">
+    <div class="sc s1"><div class="card"><h3 class="bri">Décrivez votre projet</h3><div class="field">Refaire la salle de bains, Paris 15e</div><div class="photos"><b></b><b></b><b></b></div></div></div>
+    <div class="sc s2"><div class="list">
+      <div class="quote card"><span><b>Carrelages B.</b><br><small>Délai : 2 semaines</small></span><b>3 200 €</b></div>
+      <div class="quote card"><span><b>Rénov' Plus</b><br><small>Délai : 3 semaines</small></span><b>2 950 €</b></div>
+      <div class="quote card"><span><b>Atelier Martin</b><br><small>Délai : 10 jours</small></span><b>3 400 €</b></div>
+    </div></div>
+    <div class="sc s3"><div class="card"><h3 class="bri">Carrelages B.</h3><div class="who">Carreleur · Paris 15e</div>
+      <div class="chk"><em>✓</em>SIRET contrôlé</div><div class="chk"><em>✓</em>Assurance décennale valide</div><div class="chk"><em>✓</em>Kbis de moins de 3 mois</div></div><div class="badge">Vérifié</div></div>
+    <div class="sc s4"><div class="logo bri">Artisans <span>Tricolores</span></div><p>Du travail bien fait. Devis gratuits.</p><div class="btn">Trouver un artisan</div></div>
+    <div class="bar"></div>
+    <div class="flag"><i></i><i></i><i></i></div>
+  </div>
+
+  <h2>Le déroulé, seconde par seconde</h2>
+  <div class="steps">
+    <div class="step"><div class="t">0 – 2,5 s</div><b>Le projet</b><p>Le visiteur tape son projet, ses photos arrivent.</p></div>
+    <div class="step"><div class="t">2,5 – 5 s</div><b>Les devis</b><p>Trois devis tombent : montant et délai.</p></div>
+    <div class="step"><div class="t">5 – 7,5 s</div><b>Vérifié</b><p>SIRET, assurance, Kbis se cochent. Le badge apparaît.</p></div>
+    <div class="step"><div class="t">7,5 – 10 s</div><b>Votre marque</b><p>Logo, « Du travail bien fait », bouton.</p></div>
+  </div>
+  <p class="note">Ceci est une maquette. La vraie démonstration est animée en motion design, avec la musique et les transitions. Les noms d'artisans et les montants ci-dessus sont des exemples.</p>
+
+  <div class="cta">
+    <a class="pill" href="/rdv/">Choisir un créneau de 15 min</a>
+    <a class="pill g" href="/videos/clubeo-motion-design.mp4">Voir la vidéo complète faite pour Clubeo</a>
+  </div>
+</div>
+</body>
+</html>

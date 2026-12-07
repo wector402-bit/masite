@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Réserver un appel de 15 min · Astroploy</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#2F6BFF;--ac-soft:#EEF2FD;--ink:#0C0C0C;--muted:#686D7A;--line:#EAEDF5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:40px 20px 60px}
+.top img{height:26px;margin-bottom:30px}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.035em;line-height:1.15;margin-bottom:10px}
+.lead{color:var(--muted);font-size:16.5px;margin-bottom:26px}
+.who{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:26px}
+.who .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700}
+.who b{display:block}.who span{color:var(--muted);font-size:14px}
+.day{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.day.first{border-color:var(--ac);box-shadow:0 14px 40px -24px rgba(47,107,255,.7)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.dh b{font-size:16px;text-transform:capitalize}
+.tag{font-size:12px;font-weight:600;color:var(--ac);background:var(--ac-soft);border-radius:99px;padding:3px 10px}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slots a{flex:1 1 120px;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;border:1.5px solid var(--line);border-radius:12px;padding:11px 0;transition:.15s}
+.slots a:hover{border-color:var(--ac);color:var(--ac)}
+.slots a.best{background:var(--ac);border-color:var(--ac);color:#fff}
+.more{display:block;width:100%;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;margin:6px 0 18px}
+.foot{color:var(--muted);font-size:13.5px;margin-top:20px}
+.foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/"><img src="/img/logo-black.png" alt="Astroploy"></a></div>
+  <h1>Un appel de 15 minutes</h1>
+  <p class="lead">On regarde ensemble ce que votre vidéo doit montrer, la durée qui vous convient, et le délai. Par téléphone ou en visio, comme vous préférez.</p>
+  <div class="who"><div class="av">A</div><div><b>Achille, Astroploy</b><span>15 min · heure de Paris · sans engagement</span></div></div>
+  <div id="days"></div>
+  <button class="more" id="more" hidden>Voir d'autres jours</button>
+  <div id="later" hidden></div>
+  <p class="foot">Choisir un créneau ouvre un e-mail déjà rempli : il suffit de l'envoyer, je confirme dans l'heure. Aucun créneau ne vous va ? Écrivez à <a href="mailto:contact@astroploy.com">contact@astroploy.com</a>.</p>
+</div>
+<script>
+(()=>{
+const HEURES=[[10,0],[11,30],[14,0],[16,30]];      // heure de Paris
+const MAIL='contact@astroploy.com';
+// heure actuelle à Paris
+const P=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const parts=Object.fromEntries(P.formatToParts(new Date()).map(p=>[p.type,p.value]));
+const now={y:+parts.year,m:+parts.month-1,d:+parts.day,min:(+parts.hour%24)*60+ +parts.minute};
+const jour=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+const hh=(h,m)=>h+' h'+(m?(' '+String(m).padStart(2,'0')):'');
+const params=new URLSearchParams(location.search),qui=params.get('m')||'';
+const jours=[];let k=0;
+while(jours.length<5&&k<14){
+  const dt=new Date(Date.UTC(now.y,now.m,now.d+k));const wd=dt.getUTCDay();
+  if(wd!==0&&wd!==6){
+    const libres=HEURES.filter(([h,m])=>k>0||h*60+m>=now.min+120);  // au moins 2 h d'avance
+    if(libres.length)jours.push({dt,k,libres});
+  }k++;
+}
+const bloc=(j,i)=>{
+  const nom=j.k===0?"Aujourd'hui":(j.k===1?'Demain':jour.format(j.dt).split(' ')[0]);
+  const date=jour.format(j.dt);
+  const el=document.createElement('div');el.className='day'+(i===0?' first':'');
+  el.innerHTML='<div class="dh"><b>'+nom+(j.k<2?' · '+date.replace(/^\S+ /,''):' '+date.replace(/^\S+ /,''))+'</b>'+(i===0?'<span class="tag">Le plus proche</span>':'')+'</div><div class="slots"></div>';
+  const s=el.querySelector('.slots');
+  j.libres.forEach(([h,m],n)=>{
+    const a=document.createElement('a');a.textContent=hh(h,m);if(i===0&&n===0)a.className='best';
+    const sujet='Appel de 15 min : '+date+' à '+hh(h,m)+' (heure de Paris)'+(qui?' – '+qui:'');
+    const corps='Bonjour Achille,\n\nJe prends le créneau du '+date+' à '+hh(h,m)+' (heure de Paris).\n\nNuméro où me joindre (ou visio) : \n\nÀ bientôt';
+    a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+    s.appendChild(a)});
+  return el};
+const D=document.getElementById('days'),L=document.getElementById('later'),M=document.getElementById('more');
+jours.slice(0,2).forEach((j,i)=>D.appendChild(bloc(j,i)));
+if(jours.length>2){M.hidden=false;jours.slice(2).forEach((j,i)=>L.appendChild(bloc(j,i+2)));M.onclick=()=>{L.hidden=false;M.hidden=true}}
+})();
+</script>
+</body>
+</html>
